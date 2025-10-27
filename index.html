@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diário de Bordo</title>
+
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Manifest e ícones (caminhos relativos à pasta /modulo31) -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Diário de Bordo</h1>
+    <button id="btn-install" class="install-btn" hidden>Instalar</button>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Nova entrada</h2>
+      <form id="entry-form" autocomplete="off">
+        <div class="grid">
+          <label>
+            <span>Título</span>
+            <input type="text" id="title" required maxlength="80" placeholder="Ex.: Estudo de PWA" />
+          </label>
+          <label>
+            <span>Data</span>
+            <input type="date" id="date" required />
+          </label>
+        </div>
+        <label>
+          <span>Descrição</span>
+          <textarea id="description" rows="4" required placeholder="O que foi feito hoje..."></textarea>
+        </label>
+        <button type="submit" class="primary">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Minhas entradas</h2>
+        <div class="actions">
+          <button id="btn-export" class="secondary" type="button">Exportar JSON</button>
+          <button id="btn-clear" class="danger" type="button">Limpar tudo</button>
+        </div>
+      </div>
+      <ul id="entries" class="entries"></ul>
+      <p id="empty" class="muted" aria-live="polite">Nenhuma entrada ainda. Adicione a primeira acima ✍️</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Funciona offline • Seus dados ficam no seu navegador (localStorage)</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
